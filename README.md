@@ -1,8 +1,18 @@
 # anosway
  My sway configuration
 
+## Install
+1. Run `$SHELL <(curl -sS https://raw.githubusercontent.com/anonoei/anosway/main/install.sh)`
+
+
 ## Dependencies
-`sudo pacman -Syu sway swaylock swayidle swaybg swaync kwallet kwallet-pam waybar grim slurp jq mako wl-clipboard xdg-desktop-portal xdg-desktop-portal-wlr`
+```
+sudo pacman -Syu sway swaylock swayidle swaybg waybar jq mako xdg-desktop-portal \
+xdg-desktop-portal-wlr slurp grim wl-clipboard \
+ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono ttf-liberation-mono-nerd
+sudo pacman -Syu lxqt-archiver kwallet kwallet-pam alacritty
+yay -Syu tofi swaync floorp-bin
+```
  - [sway](https://github.com/swaywm/sway)
    - swaylock
    - swayidle

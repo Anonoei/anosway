@@ -1,14 +1,27 @@
-#!/bin/bash
+# anosway installer
+# (C) Anonoei, Licenced under the MIT license
 
-ANOSWAY_SRC="https://github.com/Anonoei/anosway"
+AINST_SRC="https://github.com/Anonoei/anosway"
+AINST_ROOT="${HOME}/.config/sway"
+# ---------------------- #
 
-ANOSWAY_ROOT="${HOME}/.config/sway"
+function anosway_pre {
+    [[ -d "${AINST_ROOT}.bak" ]] && rm -rf "${AINST_ROOT}.bak"
+    [[ -d "${AINST_ROOT}" ]] && mv "${AINST_ROOT}" "${AINST_ROOT}.bak"
+    [[ -d "${AINST_ROOT}" ]] && rm -rf "${AINST_ROOT}"
+    mkdir -p "${AINST_ROOT}" && rm -rf "${AINST_ROOT}"
+}
+function anosway_post {
+    mkdir -p "${HOME}/.config/waybar/"
+    ln -s "${AINST_ROOT}/plugins/waybar/config" "${HOME}/.config/waybar/config"
+}
 
-echo "Cloning anosway..."
-if [[ -d "${ANOSWAY_ROOT}" ]]; then
-    rm -rf "${ANOSWAY_ROOT}"
+if [ "${BASH_SOURCE[0]}" -ef "$0" ]
+then
+    if ! command -v git &> /dev/null; then
+        echo "Missing required package: git"
+        exit 10
+    fi
+    echo "Cloning AnoSWAY..."
+    git clone $AINST_SRC "${AINST_ROOT}"
 fi
-git clone $ANOSWAY_SRC "${ANOSWAY_ROOT}"
-
-mkdir -p "${HOME}/.config/waybar/"
-ln -s "${ANOSWAY_ROOT}/plugins/waybar/config" "${HOME}/.config/waybar/config"

@@ -56,6 +56,29 @@ function _extra_anosway_link {
     cd $prev_dir
 }
 
+function _extra_anosway_deps {
+    if [[ -z "$ASH_ROOT" ]]; then
+        source ${HOME}/.local/ash/a.sh
+    fi
+    case $ASH_PKGMAN in
+        pacman)
+            if ! command -v yay &> /dev/null; then
+                echo "Missing required package: yay"
+                exit 1
+            fi
+            ash extra pkg install sway swaylock swayidle swaybg waybar jq mako xdg-desktop-portal xdg-desktop-portal-wlr slurp grim wl-clipboard
+            ash extra pkg install ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono ttf-liberation-mono-nerd
+            ash extra pkg install lxqt-archiver kwallet kwallet-pam alacritty
+            yay -Sy --needed tofi swaync
+            yay -Sy --needed floorp-bin
+            ;;
+        *)
+            echo "Unsupported package manager: $ASH_PKGMAN"
+            exit 1
+            ;;
+    esac
+}
+
 if [[ $# -eq 0 ]]; then
     _extra_anosway_help
     return
@@ -75,6 +98,9 @@ case $ASH_CMD in
         ;;
     u|update)
         _extra_anosway_update $*
+        ;;
+    d|deps)
+        _extra_anosway_deps
         ;;
     l|link)
         _extra_anosway_link $*
