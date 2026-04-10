@@ -13,7 +13,12 @@ function anosway_pre {
 }
 function anosway_post {
     mkdir -p "${HOME}/.config/waybar/"
-    ln -s "${AINST_ROOT}/plugins/waybar/config" "${HOME}/.config/waybar/config"
+    rm -rf "${HOME}/.config/waybar/"
+    ln -s "${AINST_ROOT}/plugins/waybar" "${HOME}/.config/waybar"
+
+    mkdir -p "${HOME}/.swaylock/"
+    rm -rf "${HOME}/.swaylock"
+    ln -s "${AINST_ROOT}/plugins/swaylock" "${HOME}/.swaylock"
 }
 
 if [ "${BASH_SOURCE[0]}" -ef "$0" ]

@@ -1,8 +1,6 @@
 # Read `man 5 sway` for a complete reference.
 
-### Variables
-#
-# Logo key. Use Mod1 for Alt.
+## Logo key. Use Mod1 for Alt.
 set $mod Mod4
 
 ### Set up plugins
@@ -10,29 +8,17 @@ set $term alacritty
 set $menu tofi-run | xargs swaymsg exec --
 set $notify swaync
 set $screenshot slurp | grim -g - - | wl-copy
+set $lock swaylock -f
+set $lock_after 300
+set $off_after 600
+set $hardware fw13
 
 bar swaybar_command waybar
 
 exec_always --no-startup-id sh -lc '[ -x /usr/lib/pam_kwallet_init ] && /usr/lib/pam_kwallet_init'
+exec --no-startup-id pipewire
+exec --no-startup-id pipewire-pulse
+exec --no-startup-id wireplumber
 
-## Lock after 300s, power off after 600s
-exec swayidle -w \
-    timeout 300 'swaylock -f' \
-    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-    before-sleep 'swaylock -f'
-
-focus_follows_mouse yes
-focus_on_window_activation smart
-titlebar_border_thickness 0
-smart_borders on
-smart_gaps on
-mouse_warping output
-show_marks yes
-tiling_drag enable
-title_align left
-
-font pango:"LiterationSans Nerd Font" 9
-
-include ~/.config/sway/anosway/01-hardware/fw13.sh
-
+## Import anosway
 include ~/.config/sway/anosway/*.sh

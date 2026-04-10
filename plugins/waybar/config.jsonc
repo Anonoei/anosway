@@ -1,0 +1,49 @@
+{
+    "include": [
+        "~/.config/waybar/modules/custom/spacer.jsonc",
+        "~/.config/waybar/modules/sway/scratchpad.jsonc",
+        "~/.config/waybar/modules/sway/window.jsonc",
+        "~/.config/waybar/modules/sway/workspaces.jsonc",
+        "~/.config/waybar/modules/backlight.jsonc",
+        "~/.config/waybar/modules/battery.jsonc",
+        "~/.config/waybar/modules/clock.jsonc",
+        "~/.config/waybar/modules/cpu.jsonc",
+        "~/.config/waybar/modules/idle_inhibitor.jsonc",
+        "~/.config/waybar/modules/memory.jsonc",
+        "~/.config/waybar/modules/network.jsonc",
+        "~/.config/waybar/modules/power-profiles-daemon.jsonc",
+        "~/.config/waybar/modules/privacy.jsonc",
+        "~/.config/waybar/modules/pulseaudio.jsonc",
+        "~/.config/waybar/modules/tray.jsonc",
+        "~/.config/waybar/modules/wireplumber.jsonc"
+    ],
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 4,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/scratchpad"
+    ],
+    "modules-center": [
+        "sway/window"
+    ],
+    "modules-right": [
+        "tray",
+        "idle_inhibitor",
+        "custom/spacer",
+        "bluetooth",
+        "network",
+        "custom/spacer",
+        "memory",
+        "cpu",
+        "custom/spacer",
+        "wireplumber",
+        "wireplumber#source",
+        "backlight",
+        "privacy",
+        "custom/spacer",
+        "battery",
+        "clock"
+    ],
+}

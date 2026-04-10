@@ -10,7 +10,7 @@ bindsym $mod+d exec $menu
 
 # Quality of life
 ## Lock
-bindsym $mod+l exec swaylock -f
+bindsym $mod+l exec $lock
 
 ## Logout
 bindsym $mod+Shift+l exec swaymsg exit

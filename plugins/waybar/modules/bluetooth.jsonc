@@ -1,0 +1,12 @@
+{
+    "bluetooth": {
+        "format": "",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "",
+        "tooltip-format": "{status}",
+        "on-click": "bluetoothctl power on",
+        "on-click-right": "bluetoothctl power off",
+        "tooltip-format-connected": "Bluetooth: {device_alias}"
+    }
+}
