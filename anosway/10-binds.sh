@@ -1,29 +1,29 @@
 # Launch stuff
-## Terminal
-bindsym $mod+Return exec $term
 
 ## Start launcher
-bindsym $mod+Space exec $menu
-bindsym $mod+d exec $menu
+bindsym $KEY_MOD+Space exec $LAUNCH_MENU
+bindsym $KEY_MOD+d exec $LAUNCH_MENU
 
+## Terminal
+bindsym $KEY_MOD+Return exec $LAUNCH_TERM
+## File Explorer
+bindsym $KEY_MOD+e exec $LAUNCH_FILE
 
-
-# Quality of life
 ## Lock
-bindsym $mod+l exec $lock
+bindsym $KEY_MOD+l exec $EXEC_LOCK
 
 ## Logout
-bindsym $mod+Shift+l exec swaymsg exit
+bindsym $KEY_MOD+Shift+l exec swaymsg exit
 
 ## Kill focused window
-bindsym $mod+q kill
+bindsym $KEY_MOD+q kill
 
 ## Reload sway configuration
-bindsym $mod+c reload
-bindsym $mod+Shift+c reload
+bindsym $KEY_MOD+c reload
+bindsym $KEY_MOD+Shift+c reload
 
 ## Take screenshot
-bindsym Print exec $screenshot
+bindsym Print exec $EXEC_SCREENSHOT
 
 # Toggle control center
-bindsym $mod+n exec swaync-client -t -sw
+bindsym $KEY_MOD+n exec $LAUNCH_CC

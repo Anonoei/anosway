@@ -16,6 +16,7 @@ output eDP-1 {
     position 0 0
     mode 2256x1504@60Hz
     subpixel none
+    color_profile icc /usr/share/color/icc/BOE_CQ_______NE135FBM_N41_03.icm
 }
 
 ## Input

@@ -79,3 +79,6 @@
 	border-top-right-radius: 2px;
 	border-bottom-right-radius: 2px;
 }
+#custom-notification {
+  padding-left: 2px;
+}

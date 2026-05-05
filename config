@@ -1,7 +1,36 @@
 # Read `man 5 sway` for a complete reference.
 
+set $hardware fw13
+set $CONF_FONT "LiterationSans Nerd Font"
+set $CONF_FONT_SIZE 9
+
+# Keybinds
 ## Logo key. Use Mod1 for Alt.
-set $mod Mod4
+set $KEY_MOD Mod4
+## Key to move a window to new workspace
+set $KEY_MOVE Shift
+## Key to view a different workspace
+set $KEY_VIEW Ctrl
+## Key to move window in current workspace
+set $KEY_ADJ Mod1
+
+set $KEY_L Left
+set $KEY_D Down
+set $KEY_U Up
+set $KEY_R Right
+
+# Apps
+set $LAUNCH_TERM alacritty
+set $LAUNCH_FILE thunar
+set $LAUNCH_MENU tofi-run | xargs swaymsg exec --
+set $LAUNCH_CC swaync-client -t -sw
+
+set $EXEC_NOTIFY swaync
+set $EXEC_SCREENSHOT slurp | grim -g - - | wl-copy
+set $EXEC_LOCK swaylock -f
+
+set $CONF_LOCK_AFTER 300
+set $CONF_LOCK_OFF 600
 
 ### Set up plugins
 set $term alacritty
@@ -11,7 +40,6 @@ set $screenshot slurp | grim -g - - | wl-copy
 set $lock swaylock -f
 set $lock_after 300
 set $off_after 600
-set $hardware fw13
 
 bar swaybar_command waybar
 
@@ -22,3 +50,5 @@ exec --no-startup-id wireplumber
 
 ## Import anosway
 include ~/.config/sway/anosway/*.sh
+
+include /etc/sway/config.d/*

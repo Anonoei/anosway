@@ -19,6 +19,10 @@ function anosway_post {
     mkdir -p "${HOME}/.swaylock/"
     rm -rf "${HOME}/.swaylock"
     ln -s "${AINST_ROOT}/plugins/swaylock" "${HOME}/.swaylock"
+
+    mkdir -p "${HOME}/.config/swaync/"
+    rm -rf "${HOME}/.config/swaync"
+    ln -s "${AINST_ROOT}/plugins/swaync" "${HOME}/.config/swaync"
 }
 
 if [ "${BASH_SOURCE[0]}" -ef "$0" ]

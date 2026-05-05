@@ -1,5 +1,5 @@
 # Start services
-exec $notify
+exec $EXEC_NOTIFY
 #exec_always --no-startup-id workstyle &> /tmp/workstyle.log
 
 ## Show pressed keys

@@ -14,12 +14,12 @@ show_marks yes
 tiling_drag enable
 title_align left
 
-font pango:"LiterationSans Nerd Font" 9
+font pango:$CONF_FONT $CONF_FONT_SIZE
 
 ## Lock/Power off
 exec swayidle -w \
-    timeout $lock_after '$lock' \
-    timeout $off_after 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout $CONF_LOCK_AFTER '$lock' \
+    timeout $CONF_LOCK_OFF 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
     before-sleep '$lock'
 
 ## Misc

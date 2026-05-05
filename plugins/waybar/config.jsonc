@@ -1,6 +1,7 @@
 {
     "include": [
         "~/.config/waybar/modules/custom/spacer.jsonc",
+        "~/.config/waybar/modules/custom/notification.jsonc",
         "~/.config/waybar/modules/sway/scratchpad.jsonc",
         "~/.config/waybar/modules/sway/window.jsonc",
         "~/.config/waybar/modules/sway/workspaces.jsonc",
@@ -29,21 +30,23 @@
         "sway/window"
     ],
     "modules-right": [
+        "privacy",
         "tray",
         "idle_inhibitor",
         "custom/spacer",
-        "bluetooth",
         "network",
+        "bluetooth",
         "custom/spacer",
         "memory",
         "cpu",
         "custom/spacer",
         "wireplumber",
         "wireplumber#source",
-        "backlight",
-        "privacy",
         "custom/spacer",
+        "backlight",
         "battery",
+        "power-profiles-daemon",
+        "custom/notification",
         "clock"
     ],
 }

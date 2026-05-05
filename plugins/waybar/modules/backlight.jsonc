@@ -1,6 +1,6 @@
 {
     "backlight": {
-        "format": "<span size='14000'>{icon} {percent}%</span>",
+        "format": "<span size='10000'>{icon} {percent}%</span>",
         "format-icons": ["", "", "", "", "", "", "", "", ""],
         "on-click": "backlight/slider",
         "tooltip": true
