@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-ROOT="$HOME/.config/sway"
-toolwait="bash $HOME/.config/sway/scripts.d/toolwait.sh"
+ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/sway"
+toolwait="bash ${XDG_CONFIG_HOME:-$HOME/.config}/sway/scripts.d/toolwait.sh"
 
 exec flameshot
 

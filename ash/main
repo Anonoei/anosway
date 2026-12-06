@@ -2,12 +2,12 @@
 # AnoSWAY extra for ash. Shared behaviour comes from ash-cli's lib/extra.sh
 
 if [[ -z "$ASH_ROOT" ]]; then
-    source "${HOME}/.local/ash/a.sh"
+    source "${ASH_PREFIX:-$HOME/.local}/ash/a.sh"
 fi
 
 EXTRA_NAME=anosway
 EXTRA_TITLE=AnoSWAY
-EXTRA_DEST="${HOME}/.config/sway"
+EXTRA_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/sway"
 EXTRA_CMDS=("l|link;link_AnoSWAY_plugins")
 
 function _extra_anosway_link {
@@ -15,7 +15,7 @@ function _extra_anosway_link {
     for folder in "$EXTRA_DEST"/plugins/*/; do
         folder=$(basename "$folder")
         echo "Plugin ${folder}..."
-        ash_backup_and_link "$EXTRA_DEST/plugins/$folder" "$HOME/.config/$folder"
+        ash_backup_and_link "$EXTRA_DEST/plugins/$folder" "${XDG_CONFIG_HOME:-$HOME/.config}/$folder"
     done
 }
 

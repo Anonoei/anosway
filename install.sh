@@ -2,12 +2,12 @@
 # (C) Anonoei, Licenced under the MIT license
 
 AINST_SRC="https://github.com/Anonoei/anosway"
-AINST_ROOT="${HOME}/.config/sway"
+AINST_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/sway"
 # ---------------------- #
 
 # --- bootstrap shared helpers (installed copy, else fetched) --- #
 if ! declare -F ash_has &>/dev/null; then
-    _ASH_LIB="${ASH_ROOT:-$HOME/.local/ash}/lib/common.sh"
+    _ASH_LIB="${ASH_ROOT:-${ASH_PREFIX:-$HOME/.local}/ash}/lib/common.sh"
     if [[ -f "$_ASH_LIB" ]]; then
         source "$_ASH_LIB"
     else
@@ -20,17 +20,10 @@ function anosway_pre {
     ash_backup_path "${AINST_ROOT}"
 }
 function anosway_post {
-    mkdir -p "${HOME}/.config/waybar/"
-    rm -rf "${HOME}/.config/waybar/"
-    ln -s "${AINST_ROOT}/plugins/waybar" "${HOME}/.config/waybar"
-
-    mkdir -p "${HOME}/.swaylock/"
-    rm -rf "${HOME}/.swaylock"
-    ln -s "${AINST_ROOT}/plugins/swaylock" "${HOME}/.swaylock"
-
-    mkdir -p "${HOME}/.config/swaync/"
-    rm -rf "${HOME}/.config/swaync"
-    ln -s "${AINST_ROOT}/plugins/swaync" "${HOME}/.config/swaync"
+    local cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+    ash_backup_and_link "${AINST_ROOT}/plugins/waybar" "${cfg}/waybar"
+    ash_backup_and_link "${AINST_ROOT}/plugins/swaylock" "${HOME}/.swaylock"
+    ash_backup_and_link "${AINST_ROOT}/plugins/swaync" "${cfg}/swaync"
 }
 
 if [ "${BASH_SOURCE[0]}" -ef "$0" ]

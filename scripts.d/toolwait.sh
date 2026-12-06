@@ -64,7 +64,7 @@ ARGP_SHORT=$SHORT_DESC
 ARGP_USAGE=$USAGE"
 
     exec 4>&1
-    eval "$( echo "$ARGS" | $HOME/.config/sway/scripts.d/argp.sh "$@" 3>&1 1>&4 || echo exit $? )"
+    eval "$( echo "$ARGS" | ${XDG_CONFIG_HOME:-$HOME/.config}/sway/scripts.d/argp.sh "$@" 3>&1 1>&4 || echo exit $? )"
     exec 4>&-
 
     NEW_ARGS=( "$@" )
