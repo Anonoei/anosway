@@ -5,11 +5,19 @@ AINST_SRC="https://github.com/Anonoei/anosway"
 AINST_ROOT="${HOME}/.config/sway"
 # ---------------------- #
 
+# --- bootstrap shared helpers (installed copy, else fetched) --- #
+if ! declare -F ash_has &>/dev/null; then
+    _ASH_LIB="${ASH_ROOT:-$HOME/.local/ash}/lib/common.sh"
+    if [[ -f "$_ASH_LIB" ]]; then
+        source "$_ASH_LIB"
+    else
+        source <(curl -fsSL "https://raw.githubusercontent.com/${ASH_GH_ORG:-anonoei}/ash-cli/main/lib/common.sh") || { echo "Failed to fetch ash-cli lib" >&2; exit 1; }
+    fi
+fi
+# --------------------------------------------------------------- #
+
 function anosway_pre {
-    [[ -d "${AINST_ROOT}.bak" ]] && rm -rf "${AINST_ROOT}.bak"
-    [[ -d "${AINST_ROOT}" ]] && mv "${AINST_ROOT}" "${AINST_ROOT}.bak"
-    [[ -d "${AINST_ROOT}" ]] && rm -rf "${AINST_ROOT}"
-    mkdir -p "${AINST_ROOT}" && rm -rf "${AINST_ROOT}"
+    ash_backup_path "${AINST_ROOT}"
 }
 function anosway_post {
     mkdir -p "${HOME}/.config/waybar/"
@@ -27,10 +35,7 @@ function anosway_post {
 
 if [ "${BASH_SOURCE[0]}" -ef "$0" ]
 then
-    if ! command -v git &> /dev/null; then
-        echo "Missing required package: git"
-        exit 10
-    fi
+    ash_require git || exit 10
     echo "Cloning AnoSWAY..."
-    git clone $AINST_SRC "${AINST_ROOT}"
+    ash_git_clone_or_update "$AINST_SRC" "${AINST_ROOT}"
 fi
