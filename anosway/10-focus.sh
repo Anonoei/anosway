@@ -1,4 +1,12 @@
-set $wsgrid exec --no-startup-id  ~/.config/sway/scripts.d/wsgrid.sh
+set $wsgrid exec --no-startup-id ~/.config/sway/scripts.d/wsgrid.sh
+
+# Media keys (work while locked)
+    bindsym --locked --no-warn XF86AudioRaiseVolume exec $EXEC_VOL_UP
+    bindsym --locked --no-warn XF86AudioLowerVolume exec $EXEC_VOL_DOWN
+    bindsym --locked --no-warn XF86AudioMute exec $EXEC_VOL_MUTE
+    bindsym --locked --no-warn XF86AudioMicMute exec $EXEC_MIC_MUTE
+    bindsym --locked --no-warn XF86MonBrightnessUp exec $EXEC_BRIGHT_UP
+    bindsym --locked --no-warn XF86MonBrightnessDown exec $EXEC_BRIGHT_DOWN
 
 # Move focus $KEY_MOD - Change focused window
     bindsym {
@@ -26,10 +34,27 @@ set $wsgrid exec --no-startup-id  ~/.config/sway/scripts.d/wsgrid.sh
 
 # Move workspace - $Mod+Shift - Move window to new workspace
     bindsym {
-        $KEY_MOD+$KEY_MOVE+$KEY_U $wsgrid m u; $wsgrid w u
-        $KEY_MOD+$KEY_MOVE+$KEY_D $wsgrid m d; $wsgrid w d
-        $KEY_MOD+$KEY_MOVE+$KEY_L $wsgrid m l; $wsgrid w l
-        $KEY_MOD+$KEY_MOVE+$KEY_R $wsgrid m r; $wsgrid w r
+        # One script call = one atomic swaymsg (no move/view race)
+        $KEY_MOD+$KEY_MOVE+$KEY_U $wsgrid m u
+        $KEY_MOD+$KEY_MOVE+$KEY_D $wsgrid m d
+        $KEY_MOD+$KEY_MOVE+$KEY_L $wsgrid m l
+        $KEY_MOD+$KEY_MOVE+$KEY_R $wsgrid m r
+    }
+
+# Move window to another display - $Mod+Alt+Shift - window follows focus
+    bindsym {
+        $KEY_MOD+$KEY_OUT_MOVE+$KEY_U move container to output up; focus output up
+        $KEY_MOD+$KEY_OUT_MOVE+$KEY_D move container to output down; focus output down
+        $KEY_MOD+$KEY_OUT_MOVE+$KEY_L move container to output left; focus output left
+        $KEY_MOD+$KEY_OUT_MOVE+$KEY_R move container to output right; focus output right
+    }
+
+# Focus another display - $Mod+Alt+Ctrl
+    bindsym {
+        $KEY_MOD+$KEY_OUT_FOCUS+$KEY_U focus output up
+        $KEY_MOD+$KEY_OUT_FOCUS+$KEY_D focus output down
+        $KEY_MOD+$KEY_OUT_FOCUS+$KEY_L focus output left
+        $KEY_MOD+$KEY_OUT_FOCUS+$KEY_R focus output right
     }
 
 # Switch to workspace

@@ -1,6 +1,8 @@
 # Read `man 5 sway` for a complete reference.
 
-set $hardware fw13
+# Hardware profile: anosway/hardware/<name>.sh. Override per machine in
+# ~/.config/sway/local/*.sh (git-ignored), e.g.:  set $hardware fw13
+set $hardware generic
 set $CONF_FONT "LiterationSans Nerd Font"
 set $CONF_FONT_SIZE 9
 
@@ -13,6 +15,9 @@ set $KEY_MOVE Shift
 set $KEY_VIEW Ctrl
 ## Key to move window in current workspace
 set $KEY_ADJ Mod1
+## Modifiers acting on outputs (displays); must differ from the combos above
+set $KEY_OUT_MOVE Mod1+Shift
+set $KEY_OUT_FOCUS Mod1+Ctrl
 
 set $KEY_L Left
 set $KEY_D Down
@@ -25,6 +30,14 @@ set $LAUNCH_FILE thunar
 set $LAUNCH_MENU tofi-run | xargs swaymsg exec --
 set $LAUNCH_CC swaync-client -t -sw
 
+# Media
+set $EXEC_VOL_UP wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+set $EXEC_VOL_DOWN wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+set $EXEC_VOL_MUTE wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+set $EXEC_MIC_MUTE wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+set $EXEC_BRIGHT_UP ~/.config/sway/scripts.d/brightness.sh up
+set $EXEC_BRIGHT_DOWN ~/.config/sway/scripts.d/brightness.sh down
+
 set $EXEC_NOTIFY swaync
 set $EXEC_SCREENSHOT slurp | grim -g - - | wl-copy
 set $EXEC_LOCK swaylock -f
@@ -32,21 +45,14 @@ set $EXEC_LOCK swaylock -f
 set $CONF_LOCK_AFTER 300
 set $CONF_LOCK_OFF 600
 
-### Set up plugins
-set $term alacritty
-set $menu tofi-run | xargs swaymsg exec --
-set $notify swaync
-set $screenshot slurp | grim -g - - | wl-copy
-set $lock swaylock -f
-set $lock_after 300
-set $off_after 600
-
 bar swaybar_command waybar
 
-exec_always --no-startup-id sh -lc '[ -x /usr/lib/pam_kwallet_init ] && /usr/lib/pam_kwallet_init'
-exec --no-startup-id pipewire
-exec --no-startup-id pipewire-pulse
-exec --no-startup-id wireplumber
+exec --no-startup-id sh -lc '[ -x /usr/lib/pam_kwallet_init ] && /usr/lib/pam_kwallet_init'
+# Audio: only start what the session/init system hasn't already started
+exec --no-startup-id sh -c 'for p in pipewire pipewire-pulse wireplumber; do pgrep -x "$p" >/dev/null || { command -v "$p" >/dev/null && "$p" & }; done'
+
+## Machine-local overrides (optional, git-ignored): variables, hardware, outputs
+include ~/.config/sway/local/*.sh
 
 ## Import anosway
 include ~/.config/sway/anosway/*.sh

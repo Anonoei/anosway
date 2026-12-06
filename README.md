@@ -7,7 +7,7 @@
 
 ## Dependencies
 ```
-sudo pacman -Syu sway swayidle swaybg waybar jq mako xdg-desktop-portal \
+sudo pacman -Syu sway swayidle swaybg waybar jq swaync xdg-desktop-portal \
 xdg-desktop-portal-wlr slurp grim wl-clipboard \
 ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono ttf-liberation-mono-nerd
 sudo pacman -Syu lxqt-archiver kwallet kwallet-pam alacritty
@@ -31,7 +31,8 @@ yay -Syu tofi swaync swaylock-effects floorp-bin
    - grim
    - wl-copy
  - jq
- - mako
+ - brightnessctl (optional, backlight keys)
+ - swaync
  - sddm
    - Edit `/usr/share/wayland-sessions/sway.desktop`
      - `Exec=dbus-launch sway`
