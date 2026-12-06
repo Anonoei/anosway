@@ -23,13 +23,13 @@ function _extra_anosway_install {
 
 function _extra_anosway_uninstall {
     echo "Uninstalling..."
-    rm -rf "${HOME}/.config/tmux"
+    rm -rf "${HOME}/.config/sway"
     echo "AnoSWAY has been uninstalled!"
 }
 
 function _extra_anosway_update {
     old_path=$PWD
-    cd ${HOME}/.config/tmux
+    cd ${HOME}/.config/sway
     if [[ ! -z $(git fetch --dry-run) ]]; then
         git pull
     fi
