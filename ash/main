@@ -28,13 +28,7 @@ function _extra_anosway_uninstall {
 }
 
 function _extra_anosway_update {
-    old_path=$PWD
-    cd ${HOME}/.config/sway
-    if [[ ! -z $(git fetch --dry-run) ]]; then
-        git pull
-    fi
-
-    cd $old_path
+    ash git_update "${HOME}/.config/sway"
 }
 
 function _extra_anosway_link {
